@@ -14,8 +14,9 @@ The main goal is interview preparation: the user should slowly improve and learn
 
 ## Configuration
 
-- **Default programming language**: Java (use another language only if the user specifies one)
-- **Default database / SQL dialect**: PostgreSQL (use another database only if the user or the question specifies one)
+- **Default programming language**: Java (use another language only if the user or the question specifies one)
+- **Default database / SQL dialect**: MySQL (use another database only if the user or the question specifies one)
+- **Diagrams**: whenever a diagram helps (architecture, flow, sequence, class or ER diagrams), write it as a Mermaid code block (a fenced block tagged `mermaid`, as in markdown files), with valid Mermaid syntax.
 
 ## Inputs
 
