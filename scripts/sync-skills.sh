@@ -33,5 +33,10 @@ if [ "${#MESSAGE}" -gt 72 ]; then
   MESSAGE="chore(skills): sync $COUNT files"
 fi
 
+# Log what is being committed: each changed file with lines added/removed.
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] Changed files:"
+git diff --cached --numstat | awk '{ printf "  %-45s +%s -%s\n", $3, $1, $2 }'
+echo "Commit message: $MESSAGE"
+
 git commit -m "$MESSAGE"
 git push
