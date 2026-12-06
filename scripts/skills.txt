@@ -1,0 +1,8 @@
+interview-solution
+system-design-question
+system-design-solution-evaluate
+job-apply
+job-guess-work-email
+job-resume-generation
+job-scoring
+job-company-details
