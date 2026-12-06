@@ -7,7 +7,6 @@ REPO_DIR="/home/yash/yash-files/code-personal/ai-skills/ai-skills"
 SOURCE_DIR="$HOME/.claude/commands"
 TARGET_DIR="$REPO_DIR/skills"
 LIST_FILE="$REPO_DIR/scripts/skills.txt"
-CLAUDE_BIN="$HOME/.local/bin/claude"
 
 cd "$REPO_DIR"
 
@@ -24,4 +23,15 @@ if [ -z "$(git status --porcelain)" ]; then
   exit 0
 fi
 
-"$CLAUDE_BIN" -p "/git-commit" --allowedTools "Bash(git:*)"
+git add -A
+
+# Build a Conventional Commits message from the changed file names (no AI).
+CHANGED="$(git diff --cached --name-only | xargs -n1 basename | sed 's/\.md$//' | paste -sd, - | sed 's/,/, /g')"
+MESSAGE="chore(skills): sync $CHANGED"
+if [ "${#MESSAGE}" -gt 72 ]; then
+  COUNT="$(git diff --cached --name-only | wc -l)"
+  MESSAGE="chore(skills): sync $COUNT files"
+fi
+
+git commit -m "$MESSAGE"
+git push
