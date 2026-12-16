@@ -2,6 +2,7 @@
 
 set -euo pipefail
 trap 'echo "ERROR | line=$LINENO | exit_code=$? | command=\"$BASH_COMMAND\"" >&2' ERR
+source "/home/yash/yash-files/code-personal/scripts/log-timestamp/log-timestamp.sh"
 
 REPO_DIR="/home/yash/yash-files/code-personal/ai-skills/ai-skills"
 SOURCE_DIR="$HOME/.claude/commands"
@@ -34,7 +35,7 @@ if [ "${#MESSAGE}" -gt 72 ]; then
 fi
 
 # Log what is being committed: each changed file with lines added/removed.
-echo "[$(date '+%Y-%m-%d %H:%M:%S')] Changed files:"
+echo "Changed files:"
 git diff --cached --numstat | awk '{ printf "  %-45s +%s -%s\n", $3, $1, $2 }'
 echo "Commit message: $MESSAGE"
 
